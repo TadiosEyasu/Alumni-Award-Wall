@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alumni Award Wall</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            background: #f2f0eb;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #542d20;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+        hi�?background: #542d20;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Alumni Award Wall</h1>
+        <p>St. Bonaventure University</p>
+        <hr>
+
+        <label>Alumni Name</label>
+        <input id="name" placeholder="John Smith">
+
+        <label>Graduation Year</label>
+        <input id="graduation_year" placeholder="1998">
+
+        <label>Award</label>
+        <input id="award" placeholder="Distinguished Alumni Award">
+
+        <label>Award Year</label>
+        <input id="award_year" placeholder="2026">
+
+        <button onclick="updateDisplay()">
+            Update Display
+        </button>
+
+        <p id="status"></p>
+
+    </div>
+
+    <script>
+        async function updateDisplay() {
+            const alumni = {
+                name: document.getElementById("name").value,
+                graduation_year: document.getElementById("graduation_year").value,
+                award: document.getElementById("award").value,
+                award_year: document.getElementById("award_year").value
+            };
+
+            try {
+                const response = await fetch("/update", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(alumni)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Update failed");
+                }
+
+                document.getElementById("status").innerText =
+                    "Update received! Please wait for the display.";
+
+            } catch (error) {
+                document.getElementById("status").innerText =
+                    "Connection failed. Please try again.";
+            }
+        }
+    </script>
+</body>
+</html>
